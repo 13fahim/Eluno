@@ -1,7 +1,9 @@
 // =========================================================
-// ELUNO - Baby Store & Nursery Essentials
+// ELUNO - Baby Dresses & Shoes Store
 // Central Data & Local Storage Engine
 // =========================================================
+
+const CATALOG_VERSION = 'dress-shoes-v1';
 
 // Default Store Configuration
 const DEFAULT_SETTINGS = {
@@ -36,25 +38,25 @@ const DEFAULT_SETTINGS = {
   bodySize: "0.85rem",
 
   // Website Content & Non-Product Images
-  heroBadge: "✨ Little Moments, Big Love",
+  heroBadge: "✨ Little Steps, Cute Styles",
   heroTitle: "শিশুর প্রথম হাসি আর প্রতিটি মিষ্টি মুহূর্তের পরম যত্ন।",
-  heroSubtitle: "১০০% সার্টিফাইড অর্গানিক কটন বেবি পোশাক, প্রাকৃতিক কাঠের মন্টেসরি খেলনা ও প্রিমিয়াম গিফট হ্যাম্পার—যা আপনার ছোট্ট সোনামণিকে দেবে অতুলনীয় আরাম ও নিরাপদ ভালোবাসা।",
+  heroSubtitle: "১০০% আরামদায়ক ও ত্বকবান্ধব বেবি ড্রেস, রম্পার, ফ্রক এবং নরম সোলের বেবি জুতা—যা আপনার ছোট্ট সোনামণিকে দেবে অতুলনীয় আরাম ও কিউট লুক।",
   heroImage: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80",
-  heroBtn1: "কালেকশন দেখুন",
-  heroBtn2: "🎁 বেবি গিফট বক্স",
+  heroBtn1: "ড্রেস ও জুতা দেখুন",
+  heroBtn2: "👟 বেবি জুতা কালেকশন",
 
   promoBannerImage: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=1200&q=80",
-  promoBannerBadge: "🔥 এক্সক্লুসিভ বেবি অফার",
-  promoBannerTitle: "নবজাতকের জন্য আরামদায়ক অর্গানিক গিফট কম্বো",
-  promoBannerSubtitle: "আজই অর্ডার করলে পাচ্ছেন বিশেষ ছাড় ও ফ্রি গিফট বক্স প্যাকেজিং সুবিধা!",
+  promoBannerBadge: "🔥 এক্সক্লুসিভ ড্রেস ও জুতা অফার",
+  promoBannerTitle: "ছোট্ট সোনামণির জন্য আরামদায়ক ড্রেস ও জুতার কম্বো",
+  promoBannerSubtitle: "আজই অর্ডার করলে পাচ্ছেন বিশেষ ছাড় ও সারা দেশে দ্রুত ক্যাশ অন ডেলিভারি সুবিধা!",
   promoBannerBtn: "অফারটি লুফে নিন",
   promoBannerLink: "#products-section",
 
-  catalogBadge: "🌸 আমাদের স্পেশাল কালেকশন",
-  catalogTitle: "আপনার সোনামণির জন্য সেরা পণ্যটি বেছে নিন",
-  catalogSubtitle: "নবজাতক থেকে ৫ বছর বয়সী বাচ্চাদের জন্য প্রিমিয়াম ড্রেস, মন্টেসরি খেলনা ও উপহার সামগ্রী",
+  catalogBadge: "🌸 ড্রেস ও জুতার স্পেশাল কালেকশন",
+  catalogTitle: "আপনার সোনামণির জন্য সেরা ড্রেস ও জুতা বেছে নিন",
+  catalogSubtitle: "নবজাতক থেকে ৫ বছর বয়সী বাচ্চাদের জন্য আরামদায়ক ড্রেস, রম্পার ও নরম সোল বেবি জুতা",
 
-  footerAbout: "শিশুর সংবেদনশীল ত্বকের জন্য পরম যত্ন ও প্রিমিয়াম ভালোবাসার স্পর্শ। প্রতিটি মিষ্টি মুহূর্ত আনন্দময় হোক।",
+  footerAbout: "বাবুদের কোমল ত্বকের জন্য আরামদায়ক ড্রেস এবং ছোট্ট পায়ের জন্য নিরাপদ ও নরম জুতার বিশ্বস্ত ঠিকানা।",
 
   faqs: [
     {
@@ -72,14 +74,14 @@ const DEFAULT_SETTINGS = {
   ]
 };
 
-// Default Products Data
+// Default Products Data (Baby Dresses & Shoes Only)
 const defaultProductsData = [
   {
     id: 1,
     name: "Eluno Pure Organic Romper Set",
     nameBn: "ইলুনো পিওর অর্গানিক কটন রম্পার সেট (৩ পিস)",
     category: "newborn",
-    categoryName: "Newborn Essentials",
+    categoryName: "Newborn Dresses",
     price: 1250,
     originalPrice: 1550,
     discount: "20% OFF",
@@ -100,10 +102,10 @@ const defaultProductsData = [
   },
   {
     id: 2,
-    name: "Pastel Cloud Baby Sleeping Sack",
-    nameBn: "প্যাস্টেল ক্লাউড বেবি স্লিপিং স্যুট",
+    name: "Pastel Cloud Baby Sleeping Suit",
+    nameBn: "প্যাস্টেল ক্লাউড বেবি স্লিপিং স্যুট ড্রেস",
     category: "newborn",
-    categoryName: "Newborn Essentials",
+    categoryName: "Newborn Dresses",
     price: 980,
     originalPrice: 1250,
     discount: "22% OFF",
@@ -118,103 +120,15 @@ const defaultProductsData = [
     ],
     sizes: ["0-6M", "6-12M", "1-2Y"],
     colors: ["Cloud White", "Sky Blue", "Blush Pink"],
-    description: "রাতে শিশুর শান্তির ঘুমের জন্য সবচেয়ে নিরাপদ স্লিপিং স্যুট। সাধারণ কম্বলের মতো শিশুর মুখে জড়িয়ে যাওয়ার কোনো ভয় নেই। হালকা ও নিঃশ্বাসযোগ্য ফেব্রিক সব ঋতুতেই আরাম দেবে।",
+    description: "রাতে শিশুর শান্তির ঘুমের জন্য সবচেয়ে আরামদায়ক স্লিপিং স্যুট ড্রেস। হালকা ও নিঃশ্বাসযোগ্য কটন ফেব্রিক সব ঋতুতেই বাবুকে স্বস্তি ও আরাম দেবে।",
     inStock: true
   },
   {
     id: 3,
-    name: "Handcrafted Wooden Montessori Rattle",
-    nameBn: "হ্যান্ডক্রাফটেড ন্যাচারাল উডেন র্যাটেল ও টিদার",
-    category: "toys",
-    categoryName: "Toys & Keepsakes",
-    price: 580,
-    originalPrice: 720,
-    discount: "19% OFF",
-    rating: 5.0,
-    reviewsCount: 52,
-    isBestSeller: true,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=700&q=80",
-    images: [
-      "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=700&q=80"
-    ],
-    sizes: ["Standard Size"],
-    colors: ["Natural Beech Wood"],
-    description: "১০০% প্রাকৃতিক বীচ কাঠ দিয়ে তৈরি নন-টক্সিক ও মসৃণ হ্যান্ডেলযুক্ত র্যাটেল। এটি শিশুর সংবেদনশীল দাঁতের মাড়ির চুলকানি উপশমে চমৎকার কাজ করে এবং শব্দ ও হাতের মোটর স্কিল বৃদ্ধিতে সাহায্য করে।",
-    inStock: true
-  },
-  {
-    id: 4,
-    name: "Little Moments Keepsake Luxury Gift Box",
-    nameBn: "ইলুনো 'Little Moments' লাক্সারি বেবি গিফট হ্যাম্পার",
-    category: "giftbox",
-    categoryName: "Gift Sets",
-    price: 2950,
-    originalPrice: 3600,
-    discount: "18% OFF",
-    rating: 5.0,
-    reviewsCount: 46,
-    isBestSeller: true,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80",
-    images: [
-      "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80"
-    ],
-    sizes: ["Deluxe Box"],
-    colors: ["Baby Pink & Cream", "Pastel Sky Blue"],
-    description: "নতুন জন্ম নেওয়া সোনামণি ও তার নতুন মায়ের জন্য পরম ভালোবাসার উপহার। এতে রয়েছে ২টি প্রিমিয়াম রম্পার, কাঠের র্যাটেল, সফট সোয়াডল ব্ল্যাঙ্কেট এবং কাস্টমাইজড শুভেচ্ছা কার্ড।",
-    inStock: true
-  },
-  {
-    id: 5,
-    name: "Pure Cotton Knit Baby Cardigan",
-    nameBn: "হ্যান্ড নিটেড সফট কটন বেবি কার্ডিগান সোয়েটার",
-    category: "toddler",
-    categoryName: "Toddler & Kids",
-    price: 1150,
-    originalPrice: 1450,
-    discount: "21% OFF",
-    rating: 4.7,
-    reviewsCount: 19,
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=700&q=80",
-    images: [
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=700&q=80"
-    ],
-    sizes: ["6-12M", "1-2Y", "2-3Y"],
-    colors: ["Warm Mustard", "Cream White", "Dusty Sage"],
-    description: "হালকা ঠান্ডার দিনে আপনার শিশুকে আরামদায়ক উষ্ণতা দিতে প্রিমিয়াম কটন সুতায় বোনা কার্ডিগান। এতে আছে কাঠের ন্যাচারাল বোতাম যা দেখতে যেমন সুন্দর তেমনি ব্যবহারে সুবিধাজনক।",
-    inStock: true
-  },
-  {
-    id: 6,
-    name: "Organic Muslin Cotton Swaddle Blankets (Set of 2)",
-    nameBn: "ইলুনো সফট মসলিন কটন সোয়াডল ব্ল্যাঙ্কেট (২ পিস)",
-    category: "nursery",
-    categoryName: "Nursery & Bedding",
-    price: 890,
-    originalPrice: 1150,
-    discount: "23% OFF",
-    rating: 4.9,
-    reviewsCount: 64,
-    isBestSeller: true,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=700&q=80",
-    images: [
-      "https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=700&q=80"
-    ],
-    sizes: ["110cm x 110cm"],
-    colors: ["Forest Woodland & Stars", "Floral Boho"],
-    description: "যত ধোয়া হবে তত বেশি নরম হবে এই বিশেষ মসলিন সোয়াডল। সোয়াডলিং ছাড়াও নার্সিং কভার, প্রাম কভার বা হালকা চাদর হিসেবে বহুমুখী ব্যবহারে সেরা।",
-    inStock: true
-  },
-  {
-    id: 7,
     name: "Cozy Fleece Bear Ear Hooded Romper",
     nameBn: "কিউট বিয়ার ইয়ার ফ্লিস উইন্টার রম্পার",
     category: "newborn",
-    categoryName: "Newborn Essentials",
+    categoryName: "Newborn Dresses",
     price: 1390,
     originalPrice: 1750,
     discount: "21% OFF",
@@ -232,17 +146,39 @@ const defaultProductsData = [
     inStock: true
   },
   {
-    id: 8,
+    id: 4,
+    name: "Pure Cotton Knit Baby Cardigan",
+    nameBn: "হ্যান্ড নিটেড সফট কটন বেবি কার্ডিগান সোয়েটার",
+    category: "toddler",
+    categoryName: "Toddler & Kids Dresses",
+    price: 1150,
+    originalPrice: 1450,
+    discount: "21% OFF",
+    rating: 4.7,
+    reviewsCount: 19,
+    isBestSeller: false,
+    isNew: true,
+    image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=700&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=700&q=80"
+    ],
+    sizes: ["6-12M", "1-2Y", "2-3Y"],
+    colors: ["Warm Mustard", "Cream White", "Dusty Sage"],
+    description: "হালকা ঠান্ডার দিনে আপনার শিশুকে আরামদায়ক উষ্ণতা দিতে প্রিমিয়াম কটন সুতায় বোনা কার্ডিগান। এতে আছে কাঠের ন্যাচারাল বোতাম যা দেখতে যেমন সুন্দর তেমনি ব্যবহারে সুবিধাজনক।",
+    inStock: true
+  },
+  {
+    id: 5,
     name: "Toddler Linen Blend Suspender Pant & Shirt Set",
     nameBn: "টডলার লিনেন সাসপেন্ডার প্যান্ট ও শার্ট সেট",
     category: "toddler",
-    categoryName: "Toddler & Kids",
+    categoryName: "Toddler & Kids Dresses",
     price: 1650,
     originalPrice: 1950,
     discount: "15% OFF",
     rating: 4.8,
     reviewsCount: 23,
-    isBestSeller: false,
+    isBestSeller: true,
     isNew: true,
     image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80",
     images: [
@@ -254,108 +190,166 @@ const defaultProductsData = [
     inStock: true
   },
   {
-    id: 9,
-    name: "Rainbow Silicone Stacking & Teething Toy",
-    nameBn: "বিপিএ-মুক্ত রেইনবো সিলিকন স্ট্যাকিং টয়",
-    category: "toys",
-    categoryName: "Toys & Keepsakes",
-    price: 750,
-    originalPrice: 950,
-    discount: "21% OFF",
+    id: 6,
+    name: "Pastel Floral Cotton Baby Frock Dress",
+    nameBn: "প্যাস্টেল ফ্লোরাল কটন বেবি ফ্রক ড্রেস",
+    category: "toddler",
+    categoryName: "Toddler & Kids Dresses",
+    price: 1290,
+    originalPrice: 1590,
+    discount: "19% OFF",
     rating: 4.9,
-    reviewsCount: 31,
-    isBestSeller: false,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80",
+    reviewsCount: 34,
+    isBestSeller: true,
+    isNew: true,
+    image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80",
     images: [
-      "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80"
+      "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80"
     ],
-    sizes: ["6 Pieces Set"],
-    colors: ["Pastel Rainbow", "Earth Tones"],
-    description: "১০০% ফুড-গ্রেড বিপিএ-মুক্ত সিলিকন। সহজে ধোয়া ও জীবাণুমুক্ত করা যায়। শিশুর রঙ চেনা, হাত-চোখের সমন্বয় ও মোটর স্কিল বিকাশে অত্যন্ত কার্যকরী মন্টেসরি খেলনা।",
+    sizes: ["6-12M", "1-2Y", "2-3Y", "3-4Y"],
+    colors: ["Blush Pink", "Lavender Cream", "Soft Peach"],
+    description: "নরম ব্রিদেবল সুতি কাপড়ে তৈরি কিউট ফ্লোরাল ফ্রক ড্রেস। প্রতিদিনের ব্যবহার বা ছোট্ট অনুষ্ঠান—সব জায়গাতেই আপনার সোনামণিকে দারুণ মানাবে।",
     inStock: true
   },
   {
-    id: 10,
+    id: 7,
     name: "Soft Sole Genuine Leather First Walkers",
     nameBn: "সফট সোল জেনুইন লেদার বেবি ফার্স্ট ওয়াকার শুজ",
-    category: "toddler",
-    categoryName: "Toddler & Kids",
+    category: "shoes",
+    categoryName: "Baby Shoes",
     price: 1100,
     originalPrice: 1350,
     discount: "19% OFF",
-    rating: 4.8,
-    reviewsCount: 27,
-    isBestSeller: false,
+    rating: 4.9,
+    reviewsCount: 47,
+    isBestSeller: true,
     isNew: false,
     image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80",
     images: [
       "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80"
     ],
-    sizes: ["0-6M", "6-12M", "12-18M"],
+    sizes: ["0-6M (11cm)", "6-12M (12cm)", "12-18M (13cm)"],
     colors: ["Caramel Tan", "Snow White", "Rose Blush"],
-    description: "শিশু যখন প্রথম পা ফেলতে শেখে, তখন পায়ের স্বাভাবিক হাড় গঠনে সাহায্য করে এই নরম নন-স্লিপ লেদার জুতো। পায়ে সহজে পরা যায় কিন্তু সহজে খুলে পড়ে না।",
+    description: "শিশু যখন প্রথম পা ফেলতে শেখে, তখন পায়ের স্বাভাবিক হাড় গঠনে সাহায্য করে এই নরম নন-স্লিপ লেদার জুতা। পায়ে সহজে পরানো যায় কিন্তু সহজে খুলে পড়ে না।",
     inStock: true
   },
   {
-    id: 11,
-    name: "Organic Bamboo Hooded Baby Bath Towel",
-    nameBn: "সফট অর্গানিক ব্যাম্বু হুডেড বেবি বাথ টাওয়েল",
-    category: "nursery",
-    categoryName: "Nursery & Bedding",
-    price: 850,
-    originalPrice: 1100,
+    id: 8,
+    name: "Non-Slip Breathable Cotton Baby Sneakers",
+    nameBn: "নন-স্লিপ ব্রিদেবল কটন বেবি স্নিকার্স",
+    category: "shoes",
+    categoryName: "Baby Shoes",
+    price: 890,
+    originalPrice: 1150,
     discount: "23% OFF",
-    rating: 4.9,
-    reviewsCount: 35,
-    isBestSeller: false,
-    isNew: false,
+    rating: 4.8,
+    reviewsCount: 31,
+    isBestSeller: true,
+    isNew: true,
     image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80",
     images: [
       "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80"
     ],
-    sizes: ["85cm x 85cm"],
-    colors: ["Cream Teddy Bear", "Warm Vanilla"],
-    description: "স্বাভাবিক সুতির চেয়ে ৩ গুণ দ্রুত পানি শুষে নেয় এই ব্যাম্বু ফাইবার টাওয়েল। কিউট বিয়ার হুড শিশুকে গোসলের পর ঠান্ডার হাত থেকে রক্ষা করে ও চমৎকার উষ্ণতা দেয়।",
+    sizes: ["0-6M (11cm)", "6-12M (12cm)", "12-18M (13cm)"],
+    colors: ["Sky Blue", "Soft Cream", "Pastel Pink"],
+    description: "হালকা ও আরামদায়ক কটন বেবি স্নিকার্স। এর নন-স্লিপ নরম সোল ঘর বা বাইরে চলাফেরায় বাবুর ছোট্ট পা সুরক্ষিত রাখে।",
     inStock: true
   },
   {
-    id: 12,
-    name: "Baby Milestone Memory Journal & Keepsake",
-    nameBn: "ইলুনো বেবি মেমোরি জার্নাল ও মাইলস্টোন কার্ড",
-    category: "giftbox",
-    categoryName: "Gift Sets",
-    price: 950,
-    originalPrice: 1250,
-    discount: "24% OFF",
-    rating: 5.0,
-    reviewsCount: 41,
-    isBestSeller: true,
+    id: 9,
+    name: "Cute Velcro Soft Baby Sandals",
+    nameBn: "কিউট ভেলক্রো সফট বেবি স্যান্ডেল",
+    category: "shoes",
+    categoryName: "Baby Shoes",
+    price: 750,
+    originalPrice: 950,
+    discount: "21% OFF",
+    rating: 4.8,
+    reviewsCount: 25,
+    isBestSeller: false,
     isNew: true,
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80",
+    image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80",
     images: [
-      "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80"
+      "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80"
     ],
-    sizes: ["Hardcover 80 Pages"],
-    colors: ["Rose Gold Embossed Pastel"],
-    description: "সন্তানের জন্ম থেকে ৫ বছর বয়স পর্যন্ত প্রতিটি প্রথম কথা, প্রথম হাসি ও অমূল্য মুহূর্ত বাঁধাই করে রাখার জন্য প্রিমিয়াম মেমোরি বই। প্রতিটি পৃষ্ঠায় রয়েছে ছবি ও অনুভূতি লেখার মিষ্টি জায়গা।",
+    sizes: ["6-12M (12cm)", "12-18M (13cm)", "18-24M (14cm)"],
+    colors: ["Warm Beige", "Rose Pink", "Classic White"],
+    description: "গরমের দিনে বাবুর পায়ে বাতাস চলাচল বজায় রাখতে দারুণ আরামদায়ক ভেলক্রো স্যান্ডেল। সহজে খোলার ও পরানোর সুবিধা রয়েছে।",
+    inStock: true
+  },
+  {
+    id: 10,
+    name: "Cozy Fur-Lined Baby Winter Booties",
+    nameBn: "কোজি ফার-লাইন্ড বেবি উইন্টার বুটিজ",
+    category: "shoes",
+    categoryName: "Baby Shoes",
+    price: 950,
+    originalPrice: 1200,
+    discount: "21% OFF",
+    rating: 4.9,
+    reviewsCount: 39,
+    isBestSeller: false,
+    isNew: true,
+    image: "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=700&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=700&q=80"
+    ],
+    sizes: ["0-6M (11cm)", "6-12M (12cm)", "12-18M (13cm)"],
+    colors: ["Teddy Brown", "Snow White", "Soft Grey"],
+    description: "শীতকালে বাবুর পা উষ্ণ ও আরামদায়ক রাখতে ভেতরে নরম ফারের লাইনিংযুক্ত উইন্টার বুটিজ। অ্যান্টি-স্লিপ সোলের কারণে হাঁটার সময় পিছলে যাওয়ার ভয় নেই।",
     inStock: true
   }
 ];
 
-// Categories configuration
+// Categories configuration (Baby Dresses & Shoes Only)
 const categoriesData = [
-  { id: "all", name: "সব কালেকশন", nameEn: "All Products", icon: "✨" },
-  { id: "newborn", name: "নবজাতক (০-১২ মাস)", nameEn: "Newborn Essentials", icon: "🍼" },
-  { id: "toddler", name: "টডলার ও কিডস", nameEn: "Toddler & Kids", icon: "🧸" },
-  { id: "toys", name: "খেলনা ও টিদার", nameEn: "Toys & Keepsakes", icon: "🪵" },
-  { id: "nursery", name: "বেডিং ও সোয়াডল", nameEn: "Nursery & Bedding", icon: "🛏️" },
-  { id: "giftbox", name: "গিফট বক্স হ্যাম্পার", nameEn: "Gift Sets", icon: "🎁" }
+  { id: "all", name: "সব ড্রেস ও জুতা", nameEn: "All Products", icon: "✨" },
+  { id: "newborn", name: "নবজাতক ড্রেস (০-১২ মাস)", nameEn: "Newborn Dresses", icon: "🍼" },
+  { id: "toddler", name: "টডলার ও কিডস ড্রেস", nameEn: "Toddler & Kids Dresses", icon: "👗" },
+  { id: "shoes", name: "বেবি জুতা ও স্যান্ডেল", nameEn: "Baby Shoes", icon: "👟" }
 ];
 
 // -------------------------------------------------------------
 // Local Storage Helper Functions
 // -------------------------------------------------------------
+
+function migrateToDressAndShoesCatalogIfNeeded() {
+  try {
+    if (localStorage.getItem('eluno_catalog_version') === CATALOG_VERSION) {
+      return;
+    }
+
+    // Update product catalog once to the baby dresses & shoes selection
+    localStorage.setItem('eluno_products', JSON.stringify(defaultProductsData));
+
+    // Refresh old non-dress/shoe storefront copy in cached settings while keeping store contact/PIN/images
+    const rawSettings = localStorage.getItem('eluno_settings');
+    if (rawSettings) {
+      const parsed = JSON.parse(rawSettings);
+      const updated = {
+        ...parsed,
+        heroBadge: DEFAULT_SETTINGS.heroBadge,
+        heroSubtitle: DEFAULT_SETTINGS.heroSubtitle,
+        heroBtn1: DEFAULT_SETTINGS.heroBtn1,
+        heroBtn2: DEFAULT_SETTINGS.heroBtn2,
+        promoBannerBadge: DEFAULT_SETTINGS.promoBannerBadge,
+        promoBannerTitle: DEFAULT_SETTINGS.promoBannerTitle,
+        promoBannerSubtitle: DEFAULT_SETTINGS.promoBannerSubtitle,
+        catalogBadge: DEFAULT_SETTINGS.catalogBadge,
+        catalogTitle: DEFAULT_SETTINGS.catalogTitle,
+        catalogSubtitle: DEFAULT_SETTINGS.catalogSubtitle,
+        footerAbout: DEFAULT_SETTINGS.footerAbout
+      };
+      localStorage.setItem('eluno_settings', JSON.stringify(updated));
+    }
+
+    localStorage.setItem('eluno_catalog_version', CATALOG_VERSION);
+  } catch (err) {
+    console.warn('Catalog migration warning:', err);
+  }
+}
+
+migrateToDressAndShoesCatalogIfNeeded();
 
 function getStoredProducts() {
   try {
@@ -537,19 +531,19 @@ const DEFAULT_DEMO_ORDERS = [
     },
     items: [
       {
-        id: 3,
-        name: "Handcrafted Wooden Montessori Rattle",
-        nameBn: "হ্যান্ডক্রাফটেড ন্যাচারাল উডেন র্যাটেল ও টিদার",
-        price: 490,
+        id: 7,
+        name: "Soft Sole Genuine Leather First Walkers",
+        nameBn: "সফট সোল জেনুইন লেদার বেবি ফার্স্ট ওয়াকার শুজ",
+        price: 1100,
         quantity: 1,
-        size: "Standard",
-        color: "Natural Beech",
-        image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=700&q=80"
+        size: "6-12M (12cm)",
+        color: "Caramel Tan",
+        image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 2,
-        name: "Pastel Cloud Baby Sleeping Sack",
-        nameBn: "প্যাস্টেল ক্লাউড বেবি স্লিপিং স্যুট",
+        name: "Pastel Cloud Baby Sleeping Suit",
+        nameBn: "প্যাস্টেল ক্লাউড বেবি স্লিপিং স্যুট ড্রেস",
         price: 980,
         quantity: 1,
         size: "6-12M",
@@ -557,10 +551,10 @@ const DEFAULT_DEMO_ORDERS = [
         image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80"
       }
     ],
-    subtotal: 1470,
+    subtotal: 2080,
     discount: 0,
     delivery: 120,
-    grandTotal: 1590
+    grandTotal: 2200
   },
   {
     orderId: "ELN-904128",
@@ -583,20 +577,30 @@ const DEFAULT_DEMO_ORDERS = [
     },
     items: [
       {
-        id: 4,
-        name: "Newborn Welcome Luxury Hamper Box",
-        nameBn: "নিউবর্ন ওয়েলকাম লাক্সারি গিফট হ্যাম্পার",
-        price: 2450,
+        id: 6,
+        name: "Pastel Floral Cotton Baby Frock Dress",
+        nameBn: "প্যাস্টেল ফ্লোরাল কটন বেবি ফ্রক ড্রেস",
+        price: 1290,
         quantity: 1,
-        size: "0-6M",
-        color: "Blush Peach",
+        size: "1-2Y",
+        color: "Blush Pink",
         image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8,
+        name: "Non-Slip Breathable Cotton Baby Sneakers",
+        nameBn: "নন-স্লিপ ব্রিদেবল কটন বেবি স্নিকার্স",
+        price: 890,
+        quantity: 1,
+        size: "12-18M (13cm)",
+        color: "Pastel Pink",
+        image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80"
       }
     ],
-    subtotal: 2450,
+    subtotal: 2180,
     discount: 0,
     delivery: 60,
-    grandTotal: 2510
+    grandTotal: 2240
   }
 ];
 

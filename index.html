@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eluno - Made for Little Moments | প্রিমিয়াম বেবি শপ</title>
-  <meta name="description" content="Eluno - শিশুর মিষ্টি মুহূর্তগুলোর বিশ্বস্ত সঙ্গী। ১০০% অর্গানিক কটন বেবি পোশাক, মন্টেসরি কাঠের খেলনা এবং স্পেশাল গিফট হ্যাম্পার।">
+  <title>Eluno - Made for Little Moments | বেবি ড্রেস ও জুতা শপ</title>
+  <meta name="description" content="Eluno - বাবুদের আরামদায়ক ও প্রিমিয়াম ড্রেস, রম্পার, ফ্রক এবং নরম সোল বেবি জুতার বিশ্বস্ত অনলাইন শপ।">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23FFF0F3' stroke='%23FF758C' stroke-width='4'/><text x='50' y='63' font-size='42' font-weight='bold' fill='%23FF758C' text-anchor='middle'>E</text></svg>">
   
   <!-- Tailwind CSS CDN -->
@@ -90,7 +90,7 @@
             <input 
               type="text" 
               id="search-input" 
-              placeholder="বেবি রম্পার, খেলনা, গিফট বক্স খুঁজুন..." 
+              placeholder="বেবি ড্রেস, রম্পার, ফ্রক বা জুতা খুঁজুন..." 
               class="w-full pl-10 pr-4 py-2.5 bg-rose-50/50 border border-rose-100 rounded-full text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-[#FF758C] focus:bg-white transition-all shadow-inner"
             />
             <svg class="w-4 h-4 text-rose-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -147,7 +147,7 @@
           <input 
             type="text" 
             id="search-input-mobile" 
-            placeholder="বেবি ড্রেস, খেলনা, গিফট বক্স খুঁজুন..." 
+            placeholder="বেবি ড্রেস, রম্পার বা জুতা খুঁজুন..." 
             class="w-full pl-9 pr-4 py-2 bg-rose-50/60 border border-rose-100 rounded-full text-xs focus:outline-none focus:ring-2 focus:ring-[#FF758C]"
           />
           <svg class="w-4 h-4 text-rose-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -168,7 +168,7 @@
         <!-- Left Banner Content -->
         <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100/80 border border-rose-200 text-[#E2556F] text-xs font-bold tracking-wider">
-            <span id="hero-badge-text">✨ Little Moments, Big Love</span>
+            <span id="hero-badge-text">✨ Little Steps, Cute Styles</span>
           </div>
 
           <h2 id="hero-title-text" class="serif-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-slate-800 leading-tight">
@@ -176,7 +176,7 @@
           </h2>
 
           <p id="hero-subtitle-text" class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            ১০০% সার্টিফাইড অর্গানিক কটন বেবি পোশাক, প্রাকৃতিক কাঠের মন্টেসরি খেলনা ও প্রিমিয়াম গিফট হ্যাম্পার—যা আপনার ছোট্ট সোনামণিকে দেবে অতুলনীয় আরাম ও নিরাপদ ভালোবাসা।
+            ১০০% আরামদায়ক ও ত্বকবান্ধব বেবি ড্রেস, রম্পার, ফ্রক এবং নরম সোলের বেবি জুতা—যা আপনার ছোট্ট সোনামণিকে দেবে অতুলনীয় আরাম ও কিউট লুক।
           </p>
 
           <!-- Action Buttons -->
@@ -184,14 +184,14 @@
             <a 
               href="#products-section" 
               class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FF758C] to-[#FFA07A] hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-rose-400/25 flex items-center gap-2 transition-all hover:gap-3">
-              <span id="hero-btn1-text">কালেকশন দেখুন</span>
+              <span id="hero-btn1-text">ড্রেস ও জুতা দেখুন</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
             <button 
               id="hero-btn2-text"
-              onclick="selectCategory('giftbox')" 
+              onclick="selectCategory('shoes')" 
               class="px-6 py-3.5 rounded-full bg-white hover:bg-rose-50 text-[#E2556F] font-bold text-sm border border-rose-200 shadow-sm transition-all">
-              🎁 বেবি গিফট বক্স
+              👟 বেবি জুতা কালেকশন
             </button>
           </div>
 
@@ -226,9 +226,9 @@
                 class="w-full h-80 sm:h-96 object-cover"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                <span class="px-3 py-1 bg-[#FF758C] text-white text-[11px] font-bold rounded-lg w-fit mb-2 shadow-sm">স্পেশাল কালেকশন</span>
-                <h4 class="text-lg font-bold">Little Moments Luxury Hampers</h4>
-                <p class="text-xs text-rose-100">নতুন সোনামণির জন্য সবচেয়ে মিষ্টি উপহার</p>
+                <span class="px-3 py-1 bg-[#FF758C] text-white text-[11px] font-bold rounded-lg w-fit mb-2 shadow-sm">ড্রেস ও জুতা</span>
+                <h4 class="text-lg font-bold">Little Steps &amp; Cute Dresses</h4>
+                <p class="text-xs text-rose-100">নতুন সোনামণির জন্য আরামদায়ক ড্রেস ও নরম জুতা</p>
               </div>
             </div>
 
@@ -295,13 +295,13 @@
     <!-- Section Title -->
     <div class="text-center max-w-2xl mx-auto mb-8">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-[#E2556F] text-xs font-bold mb-2">
-        <span id="catalog-badge-text">🌸 আমাদের স্পেশাল কালেকশন</span>
+        <span id="catalog-badge-text">🌸 ড্রেস ও জুতার স্পেশাল কালেকশন</span>
       </div>
       <h3 id="catalog-title-text" class="serif-title text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800">
-        আপনার সোনামণির জন্য সেরা পণ্যটি বেছে নিন
+        আপনার সোনামণির জন্য সেরা ড্রেস ও জুতা বেছে নিন
       </h3>
       <p id="catalog-subtitle-text" class="text-xs sm:text-sm text-slate-500 mt-2">
-        নবজাতক থেকে ৫ বছর বয়সী বাচ্চাদের জন্য প্রিমিয়াম ড্রেস, মন্টেসরি খেলনা ও উপহার সামগ্রী
+        নবজাতক থেকে ৫ বছর বয়সী বাচ্চাদের জন্য আরামদায়ক ড্রেস, রম্পার ও নরম সোল বেবি জুতা
       </p>
     </div>
 
@@ -313,7 +313,7 @@
     <!-- Filter & Sort Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-rose-100 mb-8 shadow-xs">
       <div class="text-xs text-slate-500 font-medium">
-        মোট <strong id="product-count" class="text-slate-800 font-bold">১২টি</strong> পণ্য প্রদর্শিত হচ্ছে
+        মোট <strong id="product-count" class="text-slate-800 font-bold">১০টি</strong> পণ্য প্রদর্শিত হচ্ছে
       </div>
       <div class="flex items-center gap-2">
         <label for="sort-select" class="text-xs text-slate-500">সর্ট করুন:</label>
@@ -376,7 +376,7 @@
           <div>
             <div class="flex items-center text-amber-400 mb-3 text-sm">★★★★★</div>
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed italic mb-4">
-              "আমার ভাইয়ের নবজাতক ছেলের জন্য গিফট বক্স অর্ডার করেছিলাম। কাঠের র্যাটেল ও ড্রেসগুলো প্রিমিয়াম কোয়ালিটির ছিল। সবাই খুব প্রশংসা করেছে।"
+              "আমার ছেলের জন্য লিনেন সাসপেন্ডার সেট আর সফট ওয়াকার জুতা অর্ডার করেছিলাম। কাপড় ও ফিনিশিং দুটোই প্রিমিয়াম কোয়ালিটির ছিল। সবাই খুব প্রশংসা করেছে।"
             </p>
           </div>
           <div class="flex items-center gap-3 pt-3 border-t border-rose-50">
@@ -393,7 +393,7 @@
           <div>
             <div class="flex items-center text-amber-400 mb-3 text-sm">★★★★★</div>
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed italic mb-4">
-              "কাঠের মন্টেসরি র্যাটেলটা ভীষণ সুন্দর ও মসৃণ। কোনো কেমিক্যাল গন্ধ নেই। আমার ৫ মাসের মেয়ে এটা ধরে খেলা করতে ভীষণ পছন্দ করে।"
+              "বেবি ওয়াকার জুতাগুলো ভীষণ নরম ও নন-স্লিপ। আমার ১ বছরের মেয়ে এখন সারাদিন আরামে হাঁটে, পায়ে কোনো দাগও পড়ে না।"
             </p>
           </div>
           <div class="flex items-center gap-3 pt-3 border-t border-rose-50">
@@ -425,13 +425,13 @@
       
       <div class="relative z-10 p-8 sm:p-12 md:p-14 max-w-2xl">
         <span id="promo-banner-badge" class="inline-block px-3.5 py-1 bg-[#FF758C] text-white text-xs font-bold rounded-full mb-3 uppercase tracking-wider shadow-sm">
-          🔥 এক্সক্লুসিভ বেবি অফার
+          🔥 এক্সক্লুসিভ ড্রেস ও জুতা অফার
         </span>
         <h3 id="promo-banner-title" class="serif-title text-2xl sm:text-3xl md:text-4xl font-black leading-tight mb-3">
-          নবজাতকের জন্য আরামদায়ক অর্গানিক গিফট কম্বো
+          ছোট্ট সোনামণির জন্য আরামদায়ক ড্রেস ও জুতার কম্বো
         </h3>
         <p id="promo-banner-sub" class="text-xs sm:text-sm text-rose-100 leading-relaxed mb-6">
-          আজই অর্ডার করলে পাচ্ছেন বিশেষ ছাড় ও ফ্রি গিফট বক্স প্যাকেজিং সুবিধা!
+          আজই অর্ডার করলে পাচ্ছেন বিশেষ ছাড় ও সারা দেশে দ্রুত ক্যাশ অন ডেলিভারি সুবিধা!
         </p>
         <a 
           id="promo-banner-btn"
@@ -507,7 +507,7 @@
             </div>
           </div>
           <p id="footer-about-text" class="text-xs text-slate-400 leading-relaxed">
-            শিশুর সংবেদনশীল ত্বকের জন্য পরম যত্ন ও প্রিমিয়াম ভালোবাসার স্পর্শ। প্রতিটি মিষ্টি মুহূর্ত আনন্দময় হোক।
+            বাবুদের কোমল ত্বকের জন্য আরামদায়ক ড্রেস এবং ছোট্ট পায়ের জন্য নিরাপদ ও নরম জুতার বিশ্বস্ত ঠিকানা।
           </p>
           <div class="flex items-center gap-3 pt-1">
             <a id="footer-facebook-link" href="https://facebook.com" target="_blank" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#1877F2] text-white flex items-center justify-center transition-colors">
@@ -526,10 +526,10 @@
         <div>
           <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-4">কুইক লিংকস</h5>
           <ul class="space-y-2 text-xs">
-            <li><a href="#products-section" class="hover:text-[#FF758C] transition-colors">সব প্রোডাক্টস</a></li>
-            <li><button onclick="selectCategory('newborn')" class="hover:text-[#FF758C] transition-colors">নবজাতক পোশাক</button></li>
-            <li><button onclick="selectCategory('toys')" class="hover:text-[#FF758C] transition-colors">মন্টেসরি কাঠের খেলনা</button></li>
-            <li><button onclick="selectCategory('giftbox')" class="hover:text-[#FF758C] transition-colors">বেবি গিফট বক্স হ্যাম্পার</button></li>
+            <li><a href="#products-section" class="hover:text-[#FF758C] transition-colors">সব ড্রেস ও জুতা</a></li>
+            <li><button onclick="selectCategory('newborn')" class="hover:text-[#FF758C] transition-colors">নবজাতক ড্রেস</button></li>
+            <li><button onclick="selectCategory('toddler')" class="hover:text-[#FF758C] transition-colors">টডলার ও কিডস ড্রেস</button></li>
+            <li><button onclick="selectCategory('shoes')" class="hover:text-[#FF758C] transition-colors">বেবি জুতা ও স্যান্ডেল</button></li>
             <li><a href="#products-section" class="hover:text-[#FF758C] transition-colors">হট ডিল অফার</a></li>
           </ul>
         </div>
@@ -804,7 +804,7 @@
               <input 
                 type="text" 
                 id="customer_notes" 
-                placeholder="যেমন: গিফট প্যাকেজিং দরকার / বিকেল ৫টার পর ডেলিভারি দিন" 
+                placeholder="যেমন: বাচ্চার বয়স ৬ মাস / বিকেল ৫টার পর ডেলিভারি দিন" 
                 class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#FF758C]"
               />
             </div>
