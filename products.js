@@ -7,7 +7,8 @@
 const DEFAULT_SETTINGS = {
   storeName: "Eluno",
   tagline: "Made for Little Moments.",
-  announcement: "🎉 Eluno-র প্রিমিয়াম কালেকশনে ১০% ছাড়! কোড: MOMENTS10",
+  storeLogo: "assets/logo.jpg",
+  announcement: "Eluno-র প্রিমিয়াম কালেকশনে ১০% ছাড়! কোড: MOMENTS10",
   hotline: "+880 1700-000000",
   whatsapp: "8801700000000",
   email: "support@eluno.com",
@@ -24,22 +25,30 @@ const DEFAULT_SETTINGS = {
   fontFamilyEn: "Quicksand",
   fontSizeScale: "normal",
 
-  // Specific Element Typography Controls
+  // Specific Element Typography Controls (Paired with size)
   headingFont: "Quicksand",
   headingSize: "100%",
   productTitleFont: "Hind Siliguri",
   productTitleSize: "0.875rem",
+  priceFont: "Quicksand",
   priceSize: "1.15rem",
   bodyFont: "Hind Siliguri",
   bodySize: "0.85rem",
 
-  // Website Content & Banner Texts
+  // Website Content & Non-Product Images
   heroBadge: "✨ Little Moments, Big Love",
   heroTitle: "শিশুর প্রথম হাসি আর প্রতিটি মিষ্টি মুহূর্তের পরম যত্ন।",
   heroSubtitle: "১০০% সার্টিফাইড অর্গানিক কটন বেবি পোশাক, প্রাকৃতিক কাঠের মন্টেসরি খেলনা ও প্রিমিয়াম গিফট হ্যাম্পার—যা আপনার ছোট্ট সোনামণিকে দেবে অতুলনীয় আরাম ও নিরাপদ ভালোবাসা।",
   heroImage: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80",
   heroBtn1: "কালেকশন দেখুন",
   heroBtn2: "🎁 বেবি গিফট বক্স",
+
+  promoBannerImage: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=1200&q=80",
+  promoBannerBadge: "🔥 এক্সক্লুসিভ বেবি অফার",
+  promoBannerTitle: "নবজাতকের জন্য আরামদায়ক অর্গানিক গিফট কম্বো",
+  promoBannerSubtitle: "আজই অর্ডার করলে পাচ্ছেন বিশেষ ছাড় ও ফ্রি গিফট বক্স প্যাকেজিং সুবিধা!",
+  promoBannerBtn: "অফারটি লুফে নিন",
+  promoBannerLink: "#products-section",
 
   catalogBadge: "🌸 আমাদের স্পেশাল কালেকশন",
   catalogTitle: "আপনার সোনামণির জন্য সেরা পণ্যটি বেছে নিন",
@@ -370,35 +379,239 @@ function saveStoredProducts(products) {
   }
 }
 
+const ADMIN_PIN_STORAGE_KEY = 'eluno_admin_pin';
+
+function getStoredAdminPin() {
+  try {
+    const dedicated = localStorage.getItem(ADMIN_PIN_STORAGE_KEY);
+    if (dedicated && String(dedicated).trim()) {
+      return String(dedicated).trim();
+    }
+    const raw = localStorage.getItem('eluno_settings');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.adminPin && String(parsed.adminPin).trim()) {
+        return String(parsed.adminPin).trim();
+      }
+    }
+  } catch (err) {
+    console.error('Error reading admin pin:', err);
+  }
+  return String(DEFAULT_SETTINGS.adminPin || '1234').trim();
+}
+
+function saveStoredAdminPin(newPin) {
+  const cleanPin = String(newPin || '').trim();
+  if (!cleanPin) {
+    return { ok: false, error: 'EMPTY_PIN' };
+  }
+  try {
+    localStorage.setItem(ADMIN_PIN_STORAGE_KEY, cleanPin);
+    const verified = localStorage.getItem(ADMIN_PIN_STORAGE_KEY);
+    if (verified !== cleanPin) {
+      return { ok: false, error: 'VERIFY_FAILED' };
+    }
+  } catch (err) {
+    console.error('Error saving eluno_admin_pin:', err);
+    return { ok: false, error: err && err.name ? err.name : 'STORAGE_ERROR' };
+  }
+
+  // Keep eluno_settings.adminPin in sync when possible (non-blocking if settings is full)
+  let settingsSynced = true;
+  try {
+    const raw = localStorage.getItem('eluno_settings');
+    const current = raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+    current.adminPin = cleanPin;
+    localStorage.setItem('eluno_settings', JSON.stringify(current));
+  } catch (err) {
+    settingsSynced = false;
+    console.warn('Could not sync adminPin inside eluno_settings (dedicated key saved):', err);
+  }
+
+  return { ok: true, pin: cleanPin, settingsSynced };
+}
+
+function clearStoredAdminPin() {
+  try {
+    localStorage.removeItem(ADMIN_PIN_STORAGE_KEY);
+  } catch (err) {
+    console.error('Error removing eluno_admin_pin:', err);
+  }
+}
+
 function getStoredSettings() {
+  const activePin = getStoredAdminPin();
   try {
     const raw = localStorage.getItem('eluno_settings');
     if (!raw) {
-      localStorage.setItem('eluno_settings', JSON.stringify(DEFAULT_SETTINGS));
-      return { ...DEFAULT_SETTINGS };
+      const initial = { ...DEFAULT_SETTINGS, adminPin: activePin };
+      try {
+        localStorage.setItem('eluno_settings', JSON.stringify(initial));
+      } catch (writeErr) {
+        console.warn('Error initializing eluno_settings:', writeErr);
+      }
+      return initial;
     }
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw), adminPin: activePin };
   } catch (err) {
     console.error('Error reading eluno_settings:', err);
-    return { ...DEFAULT_SETTINGS };
+    return { ...DEFAULT_SETTINGS, adminPin: activePin };
   }
 }
 
 function saveStoredSettings(settings) {
   try {
-    localStorage.setItem('eluno_settings', JSON.stringify(settings));
+    const safeSettings = {
+      ...settings,
+      adminPin: (settings && settings.adminPin && String(settings.adminPin).trim())
+        ? String(settings.adminPin).trim()
+        : getStoredAdminPin()
+    };
+    localStorage.setItem('eluno_settings', JSON.stringify(safeSettings));
+    return { ok: true };
   } catch (err) {
     console.error('Error saving eluno_settings:', err);
+    return {
+      ok: false,
+      error: err && err.name ? err.name : 'STORAGE_ERROR',
+      isQuotaError: err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014)
+    };
   }
 }
+
+const DEFAULT_DEMO_ORDERS = [
+  {
+    orderId: "ELN-829104",
+    orderDate: "২ নভেম্বর, ২০২৬",
+    orderTime: "১০:৩০ AM",
+    timestamp: Date.now() - 2 * 86400000,
+    status: "Delivered",
+    customer: {
+      name: "ফারহানা সুলতানা",
+      phone: "01711-223344",
+      address: "বাড়ি ১২, রোড ৫, ধানমন্ডি, ঢাকা",
+      deliveryZone: "inside",
+      notes: "কলিং বেল না বাজিয়ে ফোন করবেন।"
+    },
+    payment: {
+      method: "bkash",
+      senderNumber: "01711223344",
+      trxId: "9K4J7H290L",
+      isConfirmed: true
+    },
+    items: [
+      {
+        id: 1,
+        name: "Eluno Pure Organic Romper Set",
+        nameBn: "ইলুনো পিওর অর্গানিক কটন রম্পার সেট (৩ পিস)",
+        price: 1250,
+        quantity: 2,
+        size: "3-6M",
+        color: "Soft Blue",
+        image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80"
+      }
+    ],
+    subtotal: 2500,
+    discount: 0,
+    delivery: 0,
+    grandTotal: 2500
+  },
+  {
+    orderId: "ELN-619283",
+    orderDate: "৩ নভেম্বর, ২০২৬",
+    orderTime: "০২:১৫ PM",
+    timestamp: Date.now() - 1 * 86400000,
+    status: "Processing",
+    customer: {
+      name: "তানভীর হাসান",
+      phone: "01822-334455",
+      address: "ফ্ল্যাট ৪বি, ও আর নিজাম রোড, চট্টগ্রাম",
+      deliveryZone: "outside",
+      notes: ""
+    },
+    payment: {
+      method: "cod",
+      senderNumber: "",
+      trxId: "",
+      isConfirmed: false
+    },
+    items: [
+      {
+        id: 3,
+        name: "Handcrafted Wooden Montessori Rattle",
+        nameBn: "হ্যান্ডক্রাফটেড ন্যাচারাল উডেন র্যাটেল ও টিদার",
+        price: 490,
+        quantity: 1,
+        size: "Standard",
+        color: "Natural Beech",
+        image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        name: "Pastel Cloud Baby Sleeping Sack",
+        nameBn: "প্যাস্টেল ক্লাউড বেবি স্লিপিং স্যুট",
+        price: 980,
+        quantity: 1,
+        size: "6-12M",
+        color: "Cloud White",
+        image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80"
+      }
+    ],
+    subtotal: 1470,
+    discount: 0,
+    delivery: 120,
+    grandTotal: 1590
+  },
+  {
+    orderId: "ELN-904128",
+    orderDate: "৪ নভেম্বর, ২০২৬",
+    orderTime: "০৯:০০ AM",
+    timestamp: Date.now() - 3600000 * 3,
+    status: "Pending",
+    customer: {
+      name: "নুসরাত জাহান",
+      phone: "01933-445566",
+      address: "সেক্টর ৭, উত্তরা, ঢাকা",
+      deliveryZone: "inside",
+      notes: "আজকেই ডেলিভারি পেলে ভালো হয়।"
+    },
+    payment: {
+      method: "nagad",
+      senderNumber: "01933445566",
+      trxId: "NG72B4019M",
+      isConfirmed: false
+    },
+    items: [
+      {
+        id: 4,
+        name: "Newborn Welcome Luxury Hamper Box",
+        nameBn: "নিউবর্ন ওয়েলকাম লাক্সারি গিফট হ্যাম্পার",
+        price: 2450,
+        quantity: 1,
+        size: "0-6M",
+        color: "Blush Peach",
+        image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80"
+      }
+    ],
+    subtotal: 2450,
+    discount: 0,
+    delivery: 60,
+    grandTotal: 2510
+  }
+];
 
 function getStoredOrders() {
   try {
     const raw = localStorage.getItem('eluno_orders');
-    return raw ? JSON.parse(raw) : [];
+    if (!raw) {
+      localStorage.setItem('eluno_orders', JSON.stringify(DEFAULT_DEMO_ORDERS));
+      return DEFAULT_DEMO_ORDERS;
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_DEMO_ORDERS;
   } catch (err) {
     console.error('Error reading eluno_orders:', err);
-    return [];
+    return DEFAULT_DEMO_ORDERS;
   }
 }
 

@@ -39,6 +39,24 @@ document.addEventListener('DOMContentLoaded', () => {
   updateWishlistUI();
   setupEventListeners();
   togglePaymentBoxes();
+
+  // Multi-tab real-time synchronization:
+  // When settings or products are updated, refresh the storefront instantly!
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'eluno_settings' || e.key === 'eluno_products') {
+      appState.settings = getStoredSettings();
+      appState.products = getStoredProducts();
+      syncStoreSettings();
+      applyFilters();
+      updateCartSummary();
+    }
+  });
+
+  // Re-sync when switching back to tab
+  window.addEventListener('focus', () => {
+    appState.settings = getStoredSettings();
+    syncStoreSettings();
+  });
 });
 
 // -------------------------------------------------------------
@@ -47,10 +65,40 @@ document.addEventListener('DOMContentLoaded', () => {
 function syncStoreSettings() {
   const s = appState.settings;
 
+  // Store Name & Tagline
+  const storeName = s.storeName || 'Eluno';
+  const tagline = s.tagline || 'Made for Little Moments.';
+  const logoUrl = s.storeLogo || 'assets/logo.jpg';
+
+  const logoH = document.getElementById('site-logo-header');
+  if (logoH && logoUrl) logoH.src = logoUrl;
+
+  const logoF = document.getElementById('site-footer-logo-img');
+  if (logoF && logoUrl) logoF.src = logoUrl;
+
+  const nameH = document.getElementById('site-name-header');
+  if (nameH && s.storeName) {
+    nameH.innerHTML = `${s.storeName.slice(0, 2)}<span class="text-[#FF758C]">${s.storeName.slice(2)}</span>`;
+  }
+
+  const nameF = document.getElementById('site-footer-name');
+  if (nameF && s.storeName) {
+    nameF.innerHTML = `${s.storeName.slice(0, 2)}<span class="text-[#FF758C]">${s.storeName.slice(2)}</span>`;
+  }
+
+  const tagH = document.getElementById('site-tagline-header');
+  if (tagH && s.tagline) tagH.textContent = s.tagline;
+
+  const tagF = document.getElementById('site-footer-tagline');
+  if (tagF && s.tagline) tagF.textContent = s.tagline;
+
+  const crName = document.getElementById('site-copyright-name');
+  if (crName && s.storeName) crName.textContent = s.storeName;
+
   // Announcement Bar
   const annEl = document.getElementById('announcement-text');
   if (annEl && s.announcement) {
-    annEl.innerHTML = `🎉 ${s.announcement}`;
+    annEl.innerHTML = s.announcement.startsWith('🎉') ? s.announcement : `🎉 ${s.announcement}`;
   }
 
   // Top Hotline
@@ -86,7 +134,7 @@ function syncStoreSettings() {
     waBtn.href = `https://wa.me/${cleanWa}?text=Hello%20Eluno!%20I%20would%20like%20to%20order%20baby%20products.`;
   }
 
-  // Dynamic Website Texts & Banner Content
+  // Dynamic Website Texts & Non-Product Images
   const heroBadge = document.getElementById('hero-badge-text');
   if (heroBadge && s.heroBadge) heroBadge.textContent = s.heroBadge;
 
@@ -104,6 +152,25 @@ function syncStoreSettings() {
 
   const heroBtn2 = document.getElementById('hero-btn2-text');
   if (heroBtn2 && s.heroBtn2) heroBtn2.textContent = s.heroBtn2;
+
+  // Special Promo Banner
+  const promoImg = document.getElementById('promo-banner-img');
+  if (promoImg && s.promoBannerImage) promoImg.src = s.promoBannerImage;
+
+  const promoBadge = document.getElementById('promo-banner-badge');
+  if (promoBadge && s.promoBannerBadge) promoBadge.textContent = s.promoBannerBadge;
+
+  const promoTitle = document.getElementById('promo-banner-title');
+  if (promoTitle && s.promoBannerTitle) promoTitle.textContent = s.promoBannerTitle;
+
+  const promoSub = document.getElementById('promo-banner-sub');
+  if (promoSub && s.promoBannerSubtitle) promoSub.textContent = s.promoBannerSubtitle;
+
+  const promoBtn = document.getElementById('promo-banner-btn');
+  if (promoBtn) {
+    if (s.promoBannerBtn) promoBtn.querySelector('span:first-child').textContent = s.promoBannerBtn;
+    if (s.promoBannerLink) promoBtn.href = s.promoBannerLink;
+  }
 
   const catBadge = document.getElementById('catalog-badge-text');
   if (catBadge && s.catalogBadge) catBadge.textContent = s.catalogBadge;
@@ -165,6 +232,7 @@ function syncStoreSettings() {
   const headingSize = s.headingSize || '100%';
   const prodTitleFont = s.productTitleFont || fontBn;
   const prodTitleSize = s.productTitleSize || '0.875rem';
+  const priceFont = s.priceFont || fontEn;
   const priceSize = s.priceSize || '1.15rem';
   const bodyFont = s.bodyFont || fontBn;
   const bodySize = s.bodySize || '0.85rem';
@@ -173,6 +241,7 @@ function syncStoreSettings() {
   document.documentElement.style.setProperty('--size-heading', headingSize);
   document.documentElement.style.setProperty('--font-product-title', `'${prodTitleFont}', sans-serif`);
   document.documentElement.style.setProperty('--size-product-title', prodTitleSize);
+  document.documentElement.style.setProperty('--font-price', `'${priceFont}', sans-serif`);
   document.documentElement.style.setProperty('--size-price', priceSize);
   document.documentElement.style.setProperty('--font-body', `'${bodyFont}', sans-serif`);
   document.documentElement.style.setProperty('--size-body', bodySize);
@@ -1045,6 +1114,7 @@ function submitOrder(e) {
     orderId,
     orderDate,
     orderTime,
+    timestamp: Date.now(),
     status: 'Pending', // Pending, Processing, Shipped, Delivered, Cancelled
     customer: { name, phone, address, notes, deliveryZone: appState.deliveryZone },
     payment: paymentDetails,
